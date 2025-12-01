@@ -1,0 +1,20 @@
+{
+  "name": "donut-king-glazer-calculator",
+  "version": "1.0.0",
+  "description": "King Glazer Profit Calculator for $DONUT protocol on Base blockchain",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "build": "echo 'No build needed for static site'"
+  },
+  "keywords": [
+    "donut",
+    "king-glazer",
+    "calculator",
+    "base",
+    "blockchain",
+    "dutch-auction"
+  ],
+  "author": "DuySkye",
+  "license": "MIT"
+}

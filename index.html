@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King Glazer Profit Calculator - $DONUT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .intro-section {
+            background: white;
+            padding: 40px 20px;
+        }
+
+        .intro-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .intro-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .intro-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .intro-card h2 {
+            color: #495057;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .intro-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .intro-card ul li {
+            padding: 10px 0;
+            color: #495057;
+            font-size: 1.05em;
+            line-height: 1.6;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .intro-card ul li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+
+        .intro-card ul li.indent {
+            padding-left: 40px;
+            color: #6c757d;
+            font-size: 1em;
+        }
+
+        .intro-card ul li.indent::before {
+            content: "";
+        }
+
+        .intro-card ul li strong {
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .info-banner {
+            background: #2196f3;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .info-banner a {
+            color: white;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .input-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 3px solid #667eea;
+        }
+
+        .input-section h2 {
+            color: #495057;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #495057;
+            font-size: 1.1em;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .input-group input:read-only {
+            background: #e9ecef;
+        }
+
+        .input-group small {
+            display: block;
+            margin-top: 5px;
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        .toggle-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .toggle-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .toggle-btn:hover {
+            border-color: #667eea;
+        }
+
+        .converted-value {
+            background: #e3f2fd;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-weight: 600;
+            color: #1976d2;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 20px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .stat-card h3 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-card .value {
+            font-size: 2.2em;
+            font-weight: bold;
+        }
+
+        .stat-card.green {
+            background: linear-gradient(135deg, #51cf66 0%, #37b24d 100%);
+        }
+
+        .stat-card.red {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+        }
+
+        .stat-card.yellow {
+            background: linear-gradient(135deg, #ffd93d 0%, #ffa502 100%);
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: #495057;
+            margin: 40px 0 25px 0;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        table th {
+            padding: 18px 15px;
+            text-align: center;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+
+        table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 1em;
+        }
+
+        table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        table tbody tr.profit {
+            background: #d4edda !important;
+        }
+
+        table tbody tr.loss {
+            background: #ffe3e3 !important;
+        }
+
+        table tbody tr.breakeven {
+            background: #fff3cd !important;
+            border: 3px solid #ffa502;
+            font-weight: bold;
+        }
+
+        .profit-text {
+            color: #2b8a3e;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .loss-text {
+            color: #c92a2a;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .summary {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .summary h3 {
+            color: #495057;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .summary ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .summary li {
+            padding: 12px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            font-size: 1.1em;
+        }
+
+        .highlight {
+            background: #fffbcc;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                font-size: 0.85em;
+            }
+            
+            table th, table td {
+                padding: 10px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍩 King Glazer Profit Calculator</h1>
+            <p>Detailed Profit Calculation for All 60 Minutes</p>
+            <p style="margin-top: 10px; font-size: 1.1em;">📈 New King Glazer = Your Purchase × 2</p>
+            <p>🤖 Created by <a href="https://farcaster.xyz/lelythitun" target="_blank">DuySkyeZ</a></p>
+            
+        </div>
+
+        <div class="intro-section">
+            <div class="intro-container">
+                <div class="intro-card">
+                    <h2>🍩 What Is $DONUT</h2>
+                    <ul>
+                        <li>$DONUT is a store-of-value token on Base</li>
+                        <li>Mined through a continuous Dutch auction instead of proof-of-work or staking</li>
+                        <li>Auction revenue increases $DONUT's liquidity and scarcity</li>
+                    </ul>
+                </div>
+
+                <div class="intro-card">
+                    <h2>⛏️ How Mining Works</h2>
+                    <ul>
+                        <li>Only one active miner at a time, called the <strong>King Glazer</strong></li>
+                        <li>The right to mine is bought with ETH through a continuous Dutch auction:</li>
+                        <li class="indent">→ Price <strong>doubles</strong> after each purchase</li>
+                        <li class="indent">→ Then <strong>decays to 0</strong> over one hour</li>
+                        <li class="indent">→ Anyone can purchase control of emissions at the current price</li>
+                    </ul>
+                </div>
+
+                <div class="intro-card">
+                    <h2>💰 Revenue Split</h2>
+                    <ul>
+                        <li><strong>80%</strong> → previous King Glazer</li>
+                        <li><strong>15%</strong> → treasury (Blazery)</li>
+                        <li><strong>5%</strong> → provider (frontend host)</li>
+                    </ul>
+                </div>
+
+                <div class="intro-card">
+                    <h2>📅 Emission Schedule</h2>
+                    <ul>
+                        <li>Starts at <strong>4 DONUT / sec</strong></li>
+                        <li>Halving every <strong>30 days</strong></li>
+                        <li>Tail emission: <strong>0.01 DONUT / sec</strong> (forever)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="input-section">
+                <h2>📊 Input Data</h2>
+                
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label>ETH Price (USD) - Auto from CoinGecko</label>
+                        <input type="number" id="ethPrice" value="0" readonly>
+                        <small>Loading ETH price from API...</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Your Purchase Amount</label>
+                        <div class="toggle-container">
+                            <button class="toggle-btn active" id="toggleUSD" onclick="switchCurrency('usd')">USD</button>
+                            <button class="toggle-btn" id="toggleETH" onclick="switchCurrency('eth')">ETH</button>
+                        </div>
+                        <input type="number" id="purchaseAmount" value="1300" step="0.01">
+                        <div class="converted-value" id="convertedValue">≈ 0 ETH</div>
+                        <small>Amount you will pay for King Glazer</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label>DONUT Price (USD)</label>
+                        <input type="number" id="donutPrice" value="0.04" step="0.00001">
+                        <small>Current DONUT price</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Emission Rate (DONUT/second)</label>
+                        <input type="number" id="emissionRate" value="4" step="0.1">
+                        <small>DONUT emission per second</small>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="calculate()">🔍 Calculate 60-Minute Profit</button>
+            </div>
+
+            <div id="results" style="display: none;">
+                <div class="stats-grid">
+                    <div class="stat-card yellow">
+                        <h3>You Pay</h3>
+                        <div class="value" id="stat2">$0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>New Epoch Init Price (×2)</h3>
+                        <div class="value" id="stat3">0 ETH</div>
+                    </div>
+                    <div class="stat-card green">
+                        <h3>Best Case (Minute 0)</h3>
+                        <div class="value" id="stat4">$0</div>
+                    </div>
+                    <div class="stat-card red">
+                        <h3>Worst Case (Minute 60)</h3>
+                        <div class="value" id="stat5">-$0</div>
+                    </div>
+                    <div class="stat-card yellow">
+                        <h3>Break-Even Minute</h3>
+                        <div class="value" id="stat6">~0</div>
+                    </div>
+                </div>
+
+                <div class="summary" id="summary"></div>
+
+                <div class="section-title">📊 FULL 60-MINUTE ANALYSIS TABLE</div>
+                
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Minute</th>
+                                <th>Epoch Price (ETH)</th>
+                                <th>Epoch Price (USD)</th>
+                                <th>Buyer Pays</th>
+                                <th>You Receive (80%)</th>
+                                <th>DONUT Earned</th>
+                                <th>DONUT Value</th>
+                                <th>Total Income</th>
+                                <th>Profit/Loss</th>
+                                <th>ROI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentCurrency = 'usd'; // 'usd' or 'eth'
+        let currentEthPrice = 0;
+
+        // Fetch ETH price from CoinGecko API
+        async function fetchEthPrice() {
+            try {
+                const response = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd');
+                const data = await response.json();
+                const ethPrice = data.ethereum.usd;
+                
+                currentEthPrice = ethPrice;
+                document.getElementById('ethPrice').value = ethPrice.toFixed(2);
+                document.querySelector('#ethPrice + small').textContent = `Updated: ${new Date().toLocaleTimeString('en-US')}`;
+                document.querySelector('#ethPrice + small').style.color = '#2b8a3e';
+                
+                updateConvertedValue();
+                return ethPrice;
+            } catch (error) {
+                console.error('Error fetching ETH price:', error);
+                document.querySelector('#ethPrice + small').textContent = 'Error loading price. Please enter manually.';
+                document.querySelector('#ethPrice + small').style.color = '#c92a2a';
+                document.getElementById('ethPrice').readOnly = false;
+                return 2600; // Fallback price
+            }
+        }
+
+        // Switch between USD and ETH
+        function switchCurrency(currency) {
+            currentCurrency = currency;
+            
+            // Update button states
+            document.getElementById('toggleUSD').classList.toggle('active', currency === 'usd');
+            document.getElementById('toggleETH').classList.toggle('active', currency === 'eth');
+            
+            // Update placeholder and step
+            const input = document.getElementById('purchaseAmount');
+            if (currency === 'usd') {
+                input.step = '10';
+                input.placeholder = '1300';
+            } else {
+                input.step = '0.01';
+                input.placeholder = '0.5';
+            }
+            
+            updateConvertedValue();
+        }
+
+        // Update converted value display
+        function updateConvertedValue() {
+            const amount = parseFloat(document.getElementById('purchaseAmount').value) || 0;
+            const ethPrice = parseFloat(document.getElementById('ethPrice').value) || currentEthPrice;
+            const convertedDiv = document.getElementById('convertedValue');
+            
+            if (currentCurrency === 'usd') {
+                const ethAmount = amount / ethPrice;
+                convertedDiv.textContent = `≈ ${ethAmount.toFixed(6)} ETH`;
+            } else {
+                const usdAmount = amount * ethPrice;
+                convertedDiv.textContent = `≈ $${usdAmount.toFixed(2)} USD`;
+            }
+        }
+
+        // Auto-update converted value when input changes
+        document.getElementById('purchaseAmount').addEventListener('input', updateConvertedValue);
+        document.getElementById('ethPrice').addEventListener('input', updateConvertedValue);
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', async function() {
+            // Fetch ETH price
+            await fetchEthPrice();
+        });
+
+        // Calculate price at time t (seconds)
+        function getPriceAtTime(initPrice, seconds) {
+            const EPOCH_PERIOD = 3600; // 60 minutes = 3600 seconds
+            if (seconds >= EPOCH_PERIOD) return 0;
+            return initPrice * (1 - seconds / EPOCH_PERIOD);
+        }
+
+        // Main calculation function
+        async function calculate() {
+            // Fetch ETH price before calculating
+            const ethPriceUSD = await fetchEthPrice();
+            
+            // Get input data
+            const purchaseAmount = parseFloat(document.getElementById('purchaseAmount').value);
+            const donutPriceUSD = parseFloat(document.getElementById('donutPrice').value);
+            const emissionRate = parseFloat(document.getElementById('emissionRate').value);
+
+            // Convert purchase amount to USD
+            let yourPaymentUSD;
+            let yourPaymentETH;
+            
+            if (currentCurrency === 'usd') {
+                yourPaymentUSD = purchaseAmount;
+                yourPaymentETH = purchaseAmount / ethPriceUSD;
+            } else {
+                yourPaymentETH = purchaseAmount;
+                yourPaymentUSD = purchaseAmount * ethPriceUSD;
+            }
+
+            // Calculate new epoch init price (× 2.0)
+            const newInitPriceETH = yourPaymentETH * 2.0;
+            const newInitPriceUSD = newInitPriceETH * ethPriceUSD;
+
+            // Update stats
+            document.getElementById('stat2').textContent = '$' + yourPaymentUSD.toFixed(0);
+            document.getElementById('stat3').textContent = newInitPriceETH.toFixed(4) + ' ETH';
+
+            // Create 60-minute table
+            const tableBody = document.getElementById('tableBody');
+            tableBody.innerHTML = '';
+
+            let breakEvenMinute = null;
+            let bestProfit = -Infinity;
+            let worstProfit = Infinity;
+
+            // Calculate for EACH MINUTE from 0 to 60
+            for (let minute = 0; minute <= 60; minute++) {
+                const seconds = minute * 60;
+                
+                // Epoch price at this minute
+                const priceETH = getPriceAtTime(newInitPriceETH, seconds);
+                const priceUSD = priceETH * ethPriceUSD;
+                
+                // Buyer pays = epoch price
+                const buyerPays = priceUSD;
+                
+                // You receive 80%
+                const youReceive = buyerPays * 0.8;
+                
+                // DONUT earned
+                const donutEarned = seconds * emissionRate;
+                const donutValue = donutEarned * donutPriceUSD;
+                
+                // Total income
+                const totalIncome = youReceive + donutValue;
+                
+                // Profit
+                const profit = totalIncome - yourPaymentUSD;
+                const roi = (profit / yourPaymentUSD) * 100;
+
+                // Find break-even minute
+                if (breakEvenMinute === null && profit >= 0) {
+                    breakEvenMinute = minute;
+                }
+
+                // Track best/worst
+                if (profit > bestProfit) bestProfit = profit;
+                if (profit < worstProfit) worstProfit = profit;
+
+                // Create table row
+                const row = tableBody.insertRow();
+                
+                // Determine row class
+                if (Math.abs(profit) < 1) {
+                    row.className = 'breakeven';
+                } else if (profit > 0) {
+                    row.className = 'profit';
+                } else {
+                    row.className = 'loss';
+                }
+
+                // Special icons
+                let icon = '';
+                if (minute === 0) icon = ' 🚀';
+                if (minute === breakEvenMinute) icon = ' ⚖️';
+                if (minute === 60) icon = ' 💀';
+
+                // Add data to row
+                row.innerHTML = `
+                    <td><strong>${minute}${icon}</strong></td>
+                    <td>${priceETH.toFixed(6)}</td>
+                    <td>$${priceUSD.toFixed(0)}</td>
+                    <td>$${buyerPays.toFixed(0)}</td>
+                    <td>$${youReceive.toFixed(0)}</td>
+                    <td>${donutEarned.toFixed(0)}</td>
+                    <td>$${donutValue.toFixed(2)}</td>
+                    <td><strong>$${totalIncome.toFixed(0)}</strong></td>
+                    <td class="${profit >= 0 ? 'profit-text' : 'loss-text'}">
+                        <strong>${profit >= 0 ? '+' : ''}$${profit.toFixed(0)}</strong>
+                    </td>
+                    <td class="${roi >= 0 ? 'profit-text' : 'loss-text'}">
+                        <strong>${roi >= 0 ? '+' : ''}${roi.toFixed(1)}%</strong>
+                    </td>
+                `;
+            }
+
+            // Update best/worst case
+            document.getElementById('stat4').textContent = '+$' + bestProfit.toFixed(0);
+            document.getElementById('stat5').textContent = '$' + worstProfit.toFixed(0);
+            
+            if (breakEvenMinute !== null && breakEvenMinute <= 60) {
+                document.getElementById('stat6').textContent = 'Minute ' + breakEvenMinute;
+            } else {
+                document.getElementById('stat6').textContent = 'Not possible';
+            }
+
+            // Generate summary
+            generateSummary(breakEvenMinute, bestProfit, worstProfit, yourPaymentUSD, newInitPriceETH, ethPriceUSD);
+
+            // Show results
+            document.getElementById('results').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function generateSummary(breakEvenMinute, bestProfit, worstProfit, yourPayment, newInitPrice, ethPrice) {
+            const summary = document.getElementById('summary');
+            
+            let html = '<h3>📋 Analysis Summary</h3><ul>';
+
+            if (breakEvenMinute !== null && breakEvenMinute <= 60) {
+                html += `
+                    <li>✅ <strong>BREAK-EVEN AT MINUTE ${breakEvenMinute}</strong></li>
+                    <li>🎯 If someone buys <span class="highlight">BEFORE minute ${breakEvenMinute}</span> → You <strong style="color: #2b8a3e;">PROFIT</strong></li>
+                    <li>⚖️ If someone buys <span class="highlight">AT minute ${breakEvenMinute}</span> → You <strong>BREAK-EVEN</strong></li>
+                    <li>❌ If someone buys <span class="highlight">AFTER minute ${breakEvenMinute}</span> → You <strong style="color: #c92a2a;">LOSE</strong></li>
+                `;
+            } else {
+                html += `
+                    <li>⚠️ <strong style="color: #c92a2a;">CANNOT BREAK-EVEN</strong> within 60 minutes</li>
+                    <li>💡 Even if sold at minute 0, you still lose</li>
+                    <li>🍩 MUST RELY ON DONUT price increase to break-even</li>
+                `;
+            }
+
+            html += `
+                <li>🚀 <strong>Best Case (Minute 0):</strong> Profit <span style="color: #2b8a3e; font-weight: bold;">+$${bestProfit.toFixed(0)}</span></li>
+                <li>💀 <strong>Worst Case (Minute 60):</strong> Loss <span style="color: #c92a2a; font-weight: bold;">$${worstProfit.toFixed(0)}</span></li>
+                <li>📊 <strong>New King Glazer Price (×2):</strong> ${newInitPrice.toFixed(4)} ETH = $${(newInitPrice * ethPrice).toFixed(0)}</li>
+                <li>💰 <strong>Your Capital:</strong> $${yourPayment.toFixed(0)}</li>
+            `;
+
+            html += '</ul>';
+            summary.innerHTML = html;
+        }
+    </script>
+</body>
+
+</html>
